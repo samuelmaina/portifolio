@@ -1,0 +1,97 @@
+// Contact.scss
+.phone-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+#contact {
+  padding: 4rem 2rem;
+
+  text-align: center;
+
+  .items-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+
+    .contact_wrapper {
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: #333;
+        font-family: "Poppins", sans-serif;
+      }
+
+      p {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 2rem;
+        font-family: "Roboto", sans-serif;
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+
+        .form-flex {
+          display: flex;
+          gap: 1.5rem;
+
+          @media (max-width: 768px) {
+            flex-direction: column;
+          }
+        }
+
+        .input-container {
+          position: relative;
+          width: 100%;
+
+          .input-icon {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            z-index: 1;
+            margin-right: 10px; // Add gap between icon and field name
+          }
+
+          .MuiTextField-root {
+            width: 100%;
+
+            .MuiInputBase-root {
+              padding-left: 40px; // Adjust padding to accommodate the icon
+            }
+
+            .MuiInputLabel-root {
+              padding-left: 30px; // Add gap between icon and field name
+            }
+          }
+        }
+
+        .body-form {
+          width: 100%;
+        }
+
+        .submit-button {
+          background: linear-gradient(135deg, #6a11cb, #2575fc);
+          color: white;
+          font-weight: bold;
+          padding: 0.75rem 2rem;
+          border-radius: 25px;
+          transition: background 0.3s ease;
+
+          &:hover {
+            background: linear-gradient(135deg, #2575fc, #6a11cb);
+          }
+        }
+      }
+    }
+  }
+}
