@@ -28,7 +28,7 @@ export const projects: Project[] = [
       "Integrated <strong>Stripe</strong> and <strong>M-Pesa</strong> payment gateways, expanding market reach across local and international card users.",
       "Engineered a multi-platform ecosystem with web portals, doctor consultation scheduling, and mobile user applications.",
     ],
-    images: [esheHero, esheLabs,esheServices, esheDoctorApp, esheUserApp, ],
+    images: [esheHero,esheServices,esheLabs,esheDoctorApp, esheUserApp],
     tags: [
       "React.js",
       "Spring Boot",
