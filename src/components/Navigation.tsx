@@ -20,8 +20,7 @@ const drawerWidth = 240;
 const navItems = [
   ["Experience", "history"],
   ["Education", "education"],
-  ["Achievements and Certifications", "achievements"],
-  ["Projects", "projects"],
+["Projects", "projects"],
   ["Contact", "contact"],
 ];
 

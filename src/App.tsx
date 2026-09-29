@@ -40,7 +40,6 @@ function App() {
         <Expertise />
         <Timeline />
         <Education />
-        <Achievemnts />
         <Project />
         <Contact />
       </FadeIn>

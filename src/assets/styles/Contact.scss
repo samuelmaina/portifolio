@@ -6,6 +6,7 @@
   border-radius: 4px;
   font-size: 16px;
 }
+
 #contact {
   padding: 4rem 2rem;
 
@@ -80,7 +81,7 @@
         }
 
         .submit-button {
-          background: linear-gradient(135deg, #6a11cb, #2575fc);
+          background: green;
           color: white;
           font-weight: bold;
           padding: 0.75rem 2rem;
@@ -88,7 +89,7 @@
           transition: background 0.3s ease;
 
           &:hover {
-            background: linear-gradient(135deg, #2575fc, #6a11cb);
+            background: linear-gradient(135deg, #2575fc, #3ccb11);
           }
         }
       }

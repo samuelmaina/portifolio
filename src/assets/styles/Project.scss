@@ -171,7 +171,7 @@
 
         strong {
           margin-right: 0.5rem;
-          color: #2d3748;
+          color: #075df2;
           font-size: 0.95rem;
         }
 
@@ -180,7 +180,7 @@
           padding: 0.35rem 0.7rem;
           border-radius: 6px;
           font-size: 0.85rem;
-          color: #4338ca;
+          color: #1804ea;
           font-weight: 500;
           border: 1px solid #e0e7ff;
         }
@@ -196,7 +196,7 @@
         a {
           display: inline-block;
           text-decoration: none;
-          background: #5000ca;
+          background: green;
           color: #fff !important;
           padding: 0.6rem 1.4rem;
           border-radius: 8px;
@@ -263,9 +263,9 @@
         }
 
         .skill {
-          background: #1f1d36;
-          color: #c084fc;
-          border-color: #382952;
+          background: #1c0bde;
+          color: #f1edf5;
+          border-color: #050127;
         }
       }
 
@@ -273,10 +273,10 @@
         border-top-color: #30363d;
 
         a {
-          background: #6d28d9;
+          background: green;
 
           &:hover {
-            background: #5b21b6;
+            background: green;
           }
         }
       }

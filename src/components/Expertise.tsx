@@ -50,7 +50,7 @@ function Expertise() {
         <h1>Professional Summary</h1>
         <div>
           <h3>
-            Samuel Maina is a results-driven Software Engineer with 2.5+ years
+            Samuel Maina is a results-driven Software Engineer with 3.5+ years
             of experience building scalable, high-performance applications in
             finance, IoT, Machine Learning, and blockchain. Expertise in Spring
             Boot, Node.js, React.js and cloud technologies (AWS, Azure, Docker)
