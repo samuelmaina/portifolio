@@ -110,7 +110,7 @@ export const timeline: TimeLine[] = [
       "Got into Ersilia through the <strong>Outreachy Internship</strong> (under Ersilia Open-Source Initiative).",
       "Implemented <strong>Jest</strong> automated testing for the backend, achieving 99% test coverage. Ensured robust API endpoints, model input validation, and error handling, reducing production bugs massively and accelerating release time to minutes.",
       "Set up real-time system monitoring using <strong>Grafana</strong>, reducing incident resolution time greatly, and created GitHub CI/CD pipelines to automate model deployment, testing, and releases to Docker Hub and <strong>AWS S3</strong>.",
-    ],å
+    ],
   },
 ];
 
