@@ -80,10 +80,10 @@ export const timeline: TimeLine[] = [
   {
     date: "10/2024 – 03/2026",
     title: "Backend Software Engineer",
-    subtitle: "TandaPay · Nairobi, Kenya",
+    subtitle: "Tanda · Nairobi, Kenya",
     description: [
-      "Developed TandaPay's wallet infrastructure (using <strong>Spring Boot</strong>, <strong>Azure for MySQL</strong>, Test-Driven Development), supporting deposits, withdrawals, internal balance management, and real-time transaction tracking while integrating with <strong>M-Pesa</strong> payment services. Wallet transactions stood at <strong>$20M (KSh 2.589 Billion)</strong> in the first 3 months. Mentored junior engineers and took part in code reviews.",
-      "Created, maintained and debugged microservices (using <strong>Kafka</strong>) to process transactions and ensure financial compliance laid out by the Central Bank of Kenya and different TandaPay customers.",
+      "Developed Tanda's wallet infrastructure (using <strong>Spring Boot</strong>, <strong>Azure for MySQL</strong>, Test-Driven Development), supporting deposits, withdrawals, internal balance management, and real-time transaction tracking while integrating with <strong>M-Pesa</strong> payment services. Wallet transactions stood at <strong>$20M (KSh 2.589 Billion)</strong> in the first 3 months. Mentored junior engineers and took part in code reviews.",
+      "Created, maintained and debugged microservices (using <strong>Kafka</strong>) to process transactions and ensure financial compliance laid out by the Central Bank of Kenya and different Tanda customers.",
       "Created secure payment services (internal/external channels) with maker-checker controls by leveraging async callbacks & webhooks.",
       "Created and optimized different <strong>React.js</strong> (<strong>Tailwind CSS</strong>) dashboards by implementing memoization and route-based lazy loading, reducing the initial load time from 2.1s to 1.4s by code-splitting non-critical components (e.g., PDF preview, analytics charts) and memoizing expensive rendering (long tax bracket filters and commissions).",
       "Implemented Aspect Oriented Programming to automate audit logging at different application layers, ensuring financial-grade accountability (highly required in finance).",
@@ -110,7 +110,7 @@ export const timeline: TimeLine[] = [
       "Got into Ersilia through the <strong>Outreachy Internship</strong> (under Ersilia Open-Source Initiative).",
       "Implemented <strong>Jest</strong> automated testing for the backend, achieving 99% test coverage. Ensured robust API endpoints, model input validation, and error handling, reducing production bugs massively and accelerating release time to minutes.",
       "Set up real-time system monitoring using <strong>Grafana</strong>, reducing incident resolution time greatly, and created GitHub CI/CD pipelines to automate model deployment, testing, and releases to Docker Hub and <strong>AWS S3</strong>.",
-    ],
+    ],å
   },
 ];
 
