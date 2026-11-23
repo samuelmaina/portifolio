@@ -15,7 +15,7 @@ function Footer() {
           <GitHubIcon />
         </a>
         <a
-          href="https://www.linkedin.com/in/yujisato/"
+          href="https://www.linkedin.com/in/samuel-maina-ke/"
           target="_blank"
           rel="noreferrer"
         >
