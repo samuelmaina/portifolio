@@ -72,9 +72,12 @@ export const timeline: TimeLine[] = [
     description: [
       "Building a system (<strong>Spring Boot</strong>, <strong>React.js</strong>, <strong>Tailwind CSS</strong>, <strong>Amazon RDS for MySQL</strong>) offering video call consultations, ambulance, pharmacies, and lab services to patients.",
       "Implemented a real-time video call feature (using <strong>WebRTC</strong>) with AI-powered note-taking using <strong>OpenAI API</strong>, achieving near-perfect voice-to-notes transcription. Stored patient data in <strong>RAG</strong> pipelines to help doctors' querying, improving their diagnosis time greatly.",
+      "Wrote Python scripts to automate dockerizing and hosting the backend and frontend on Digital Ocean’s VCS and publishing the apps to the Google Play Store and the Apple App Store. Monitored and debugged deployment and communication issues across software artifacts.",
+"Wrote GitHub Actions workflows that ensured  100% test passing and code security checks before code was deployed to staging and production environments.",
+
       "Used <strong>Grafana</strong> for observability, resolving complex queries by making them faster and caching common drugs sold (using <strong>Redis</strong>), increasing customer count by 200 patients.",
       "Integrated multiple payment gateways, including <strong>Stripe</strong> for cards and <strong>M-Pesa</strong> SDK push for Kenyan users, expanding the platform's market reach.",
-      "Used <strong>Claude Code</strong> to ensure 80% methods and line test coverage for mobile app code, reducing the Eshe (1K+ downloads) and Eshe Doctor (50+ downloads) mobile application crashes from 5 per 200 people to zero crashes.",
+      "Used <strong>Claude Code</strong> to ensure 80% methods and line test coverage(standard for correctness in software) for mobile app code, reducing the Eshe (1K+ downloads) and Eshe Doctor (50+ downloads) mobile application crashes from 5 per 200 people to zero crashes.",
     ],
   },
   {
