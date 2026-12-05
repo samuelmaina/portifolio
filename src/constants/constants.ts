@@ -122,7 +122,7 @@ export const timeline: TimeLine[] = [
     title: "Mid-Level Full Stack Software Engineer",
     subtitle: "E&M Technologies · Nairobi, Kenya",
     description: [
-      "Developed a power management application using <strong>Spring Boot</strong> and <strong>MySQL</strong>, incorporating automated controls and <strong>MongoDB-backed IoT data storage</strong> to support processing of over <strong>10,000 readings per second</strong>.",
+      "Developed a power management application using <strong>Spring Boot</strong> and <strong>MySQL</strong>, incorporating automated controls and <strong>MongoDB-backed IoT data storage</strong> to support processing of over <strong>1,000 MQTT writes and reads per second.</strong>.",
 
       "Implemented automated unit, integration, and end-to-end testing using <strong>JUnit</strong>, <strong>Mockito</strong>, and <strong>REST Assured</strong> to strengthen application reliability and regression testing.",
 
