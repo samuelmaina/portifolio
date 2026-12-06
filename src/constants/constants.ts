@@ -192,7 +192,7 @@ export const skills = [
     ],
   },
   {
-    category: "Frontend & Mobile",
+    category: "Frontend",
     items: [
       "TypeScript",
       "React.js",
