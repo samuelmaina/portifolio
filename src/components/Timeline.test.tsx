@@ -11,14 +11,14 @@ describe('Timeline component', () => {
   it('renders the 4 experience entries from the resume', () => {
     render(<Timeline />);
     expect(screen.getByText(/Eshe E-health · Nairobi, Kenya/i)).toBeInTheDocument();
-    expect(screen.getByText(/TandaPay · Nairobi, Kenya/i)).toBeInTheDocument();
+    expect(screen.getByText(/Tanda · Nairobi, Kenya/i)).toBeInTheDocument();
     expect(screen.getByText(/E&M Technologies · Nairobi, Kenya/i)).toBeInTheDocument();
-    expect(screen.getByText(/Ersilia Open-Source Initiative · Remote/i)).toBeInTheDocument();
+    expect(screen.getByText(/Ersilia Open-Source Initiative · Barcelona, Spain \(Remote\)/i)).toBeInTheDocument();
   });
 
-  it('renders telemedicine and wallet details in descriptions', () => {
+  it('renders healthcare and wallet details in descriptions', () => {
     render(<Timeline />);
-    expect(screen.getByText(/telemedicine platform/i)).toBeInTheDocument();
-    expect(screen.getByText(/wallet infrastructure/i)).toBeInTheDocument();
+    expect(screen.getByText(/healthcare platform/i)).toBeInTheDocument();
+    expect(screen.getByText(/digital wallet infrastructure/i)).toBeInTheDocument();
   });
 });

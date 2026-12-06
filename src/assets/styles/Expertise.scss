@@ -38,11 +38,12 @@
 
 .flex-chips {
     line-height: 2;
-    margin: 0.5;
+    margin: 0.5rem 0;
 
     .chip-title {
         color: white;
         padding-right: 10px;
+        font-weight: 600;
     }
 }
 

@@ -1,62 +1,46 @@
 import React from "react";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import LeetCode from "@mui/icons-material/Code";
+import LeetCodeIcon from "./LeetCodeIcon";
+import { profile } from "../constants/constants";
 import "../assets/styles/Main.scss";
 
 import dp from "../assets/images/dp.jpeg";
 
+const socialLinks = [
+  { href: profile.links.github, label: "GitHub", Icon: GitHubIcon },
+  { href: profile.links.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
+  { href: profile.links.leetcode, label: "LeetCode", Icon: LeetCodeIcon },
+];
+
 function Main() {
+  const renderSocialLinks = () =>
+    socialLinks.map(({ href, label, Icon }) => (
+      <a
+        key={label}
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={label}
+        title={label}
+      >
+        <Icon />
+      </a>
+    ));
+
   return (
     <div className="container">
       <div className="about-section">
         <div className="image-wrapper">
-          <img src={dp} alt="Avatar" />
+          <img src={dp} alt={profile.fullName} />
         </div>
         <div className="content">
-          <div className="social_icons">
-            <a
-              href="https://github.com/samuelmaina"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <GitHubIcon />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/samuel-maina-ke/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <LinkedInIcon />
-            </a>
-          </div>
-          <h1>Samuel Maina</h1>
-          <p>Software Engineer</p>
+          <div className="social_icons">{renderSocialLinks()}</div>
+          <h1>{profile.name}</h1>
+          <p>{profile.role}</p>
+          <p className="headline-stack">{profile.headline}</p>
 
-          <div className="mobile_social_icons">
-            <a
-              href="https://github.com/yujisatojr"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <GitHubIcon />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/yujisato/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <LinkedInIcon />
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/yujisato/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <LeetCode />
-            </a>
-          </div>
+          <div className="mobile_social_icons">{renderSocialLinks()}</div>
         </div>
       </div>
     </div>

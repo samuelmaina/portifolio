@@ -5,6 +5,21 @@ import esheDoctorApp from "../assets/images/eshe_doctor_app.png";
 import esheUserApp from "../assets/images/eshe_user_app.png";
 import esheLabs from "../assets/images/eshe_labs.png";
 
+export const profile = {
+  name: "Samuel Maina",
+  fullName: "Samuel Maina Wanjiru",
+  role: "Mid-Level Software Engineer",
+  headline: "Spring Boot | Node.js | React.js",
+  location: "Nairobi, Kenya",
+  email: "samuelmainaswe@gmail.com",
+  phone: "+2547 11 516 786",
+  links: {
+    github: "https://github.com/samuelmaina",
+    linkedin: "https://www.linkedin.com/in/samuel-maina-ke/",
+    leetcode: "https://leetcode.com/u/samuelmayna/",
+  },
+};
+
 export interface Project {
   id: number;
   title: string;
@@ -122,7 +137,7 @@ export const timeline: TimeLine[] = [
     title: "Mid-Level Full Stack Software Engineer",
     subtitle: "E&M Technologies · Nairobi, Kenya",
     description: [
-      "Developed a power management application using <strong>Spring Boot</strong> and <strong>MySQL</strong>, incorporating automated controls and <strong>MongoDB-backed IoT data storage</strong> to support processing of over <strong>1,000 MQTT writes and reads per second.</strong>.",
+      "Developed a power management application using <strong>Spring Boot</strong> and <strong>MySQL</strong>, incorporating automated controls and <strong>MongoDB-backed IoT data storage</strong> to support processing of over <strong>1,000 MQTT writes and reads per second</strong>.",
 
       "Implemented automated unit, integration, and end-to-end testing using <strong>JUnit</strong>, <strong>Mockito</strong>, and <strong>REST Assured</strong> to strengthen application reliability and regression testing.",
 
@@ -153,7 +168,7 @@ export const timeline: TimeLine[] = [
 export const education = [
   {
     date: "09/2017 – 12/2022",
-    title: "Bachelor of Science in Computer Science",
+    title: "Bachelor of Science in Computer Science Major",
     subtitle: "Moi University · Uasin Gishu, Kenya",
     description: [
       "<strong>Grade:</strong> Second Class Upper Division",
@@ -182,7 +197,6 @@ export const skills = [
       "TypeScript",
       "React.js",
       "Tailwind CSS",
-      "React Native",
     ],
   },
   {
@@ -202,7 +216,7 @@ export const skills = [
     category: "Problem Solving",
     items: [
       "Data Structures and Algorithms",
-      "LeetCode (350+ problems)",
+      "System Design",
     ],
   },
 ];

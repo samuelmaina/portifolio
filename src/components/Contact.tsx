@@ -11,8 +11,10 @@ import PersonIcon from "@mui/icons-material/Person";
 import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
 import MessageIcon from "@mui/icons-material/Message";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
 import "react-phone-number-input/style.css";
 import PhoneInput from "react-phone-number-input";
+import { profile } from "../constants/constants";
 
 function Contact() {
   const [name, setName] = useState<string>("");
@@ -104,6 +106,17 @@ function Contact() {
             Got a project waiting to be realized? Let's collaborate and make it
             happen!
           </p>
+          <div className="contact-details">
+            <a href={`mailto:${profile.email}`}>
+              <EmailIcon fontSize="small" /> {profile.email}
+            </a>
+            <a href={`tel:${profile.phone.replace(/\s+/g, "")}`}>
+              <PhoneIcon fontSize="small" /> {profile.phone}
+            </a>
+            <span>
+              <LocationOnIcon fontSize="small" /> {profile.location}
+            </span>
+          </div>
           <Box
             ref={form}
             component="form"

@@ -31,8 +31,31 @@
       p {
         font-size: 1.1rem;
         color: #666;
-        margin-bottom: 2rem;
+        margin-bottom: 1rem;
         font-family: "Roboto", sans-serif;
+      }
+
+      .contact-details {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+        font-size: 0.95rem;
+        color: #444;
+
+        a,
+        span {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          color: #444;
+          text-decoration: none;
+        }
+
+        a:hover {
+          color: #5000ca;
+        }
       }
 
       .contact-form {
