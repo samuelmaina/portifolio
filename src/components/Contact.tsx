@@ -1,8 +1,9 @@
-import React, { useState, useRef } from "react";
+import React, { useRef, useState } from "react";
 import "../assets/styles/Contact.scss";
 import emailjs from "@emailjs/browser";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import InputAdornment from "@mui/material/InputAdornment";
 import SendIcon from "@mui/icons-material/Send";
 import TextField from "@mui/material/TextField";
 import Alert from "@mui/material/Alert";
@@ -12,6 +13,9 @@ import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
 import MessageIcon from "@mui/icons-material/Message";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import LeetCodeIcon from "./LeetCodeIcon";
 import "react-phone-number-input/style.css";
 import PhoneInput from "react-phone-number-input";
 import { profile } from "../constants/constants";
@@ -30,26 +34,28 @@ function Contact() {
   const [isFeedbackPositive, setIsFeedbackPositive] = useState<boolean | null>(
     null
   );
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [buttonText, setButtonText] = useState<string>("Send Message");
   const [openSnackbar, setOpenSnackbar] = useState<boolean>(false);
 
   const form = useRef<HTMLFormElement>(null);
 
-  // Validate email
-  const validateEmail = (email: string): boolean => {
-    const regex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-    return regex.test(email);
+  const validateEmail = (value: string): boolean => {
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return regex.test(value.trim());
   };
 
-  // Handle form submission
   const sendEmail = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Validate fields
-    const isNameValid = name.length > 1 && name.length < 50;
+    const trimmedName = name.trim();
+    const trimmedMessage = message.trim();
+
+    const isNameValid = trimmedName.length >= 2 && trimmedName.length <= 50;
     const isEmailValid = validateEmail(email);
-    const isPhoneValid = phone ? true : false; // Phone is optional
-    const isMessageValid = message.length >= 10 && message.length <= 1000;
+    const isPhoneValid = !phone || phone.replace(/\D/g, "").length >= 7;
+    const isMessageValid =
+      trimmedMessage.length >= 10 && trimmedMessage.length <= 1000;
 
     setNameError(!isNameValid);
     setEmailError(!isEmailValid);
@@ -57,82 +63,134 @@ function Contact() {
     setMessageError(!isMessageValid);
 
     if (isNameValid && isEmailValid && isPhoneValid && isMessageValid) {
+      setIsSubmitting(true);
       setButtonText("Sending...");
 
       const templateParams = {
-        name,
-        email,
+        name: trimmedName,
+        email: email.trim(),
         phone,
-        message,
+        message: trimmedMessage,
       };
 
       emailjs
         .send(
-          "service_f7t67ym", // Replace with your EmailJS service ID
-          "template_xn0dio4", // Replace with your EmailJS template ID
+          "service_f7t67ym",
+          "template_xn0dio4",
           templateParams,
-          "wA-K0xj4IObuJ2oZ4" // Replace with your EmailJS public key
+          "wA-K0xj4IObuJ2oZ4"
         )
         .then(
-          (response) => {
+          () => {
             setIsFeedbackPositive(true);
-            setButtonText("Sent!");
+            setIsSubmitting(false);
+            setButtonText("Send Message");
             setOpenSnackbar(true);
             setName("");
             setEmail("");
             setPhone("");
             setMessage("");
           },
-          (error) => {
+          () => {
             setIsFeedbackPositive(false);
-            setButtonText("Failed!");
+            setIsSubmitting(false);
+            setButtonText("Send Message");
             setOpenSnackbar(true);
           }
         );
     }
   };
 
-  // Close Snackbar
   const handleCloseSnackbar = () => {
     setOpenSnackbar(false);
   };
 
   return (
     <div id="contact">
-      <h1>Contact Me</h1>
+      <div className="contact-header">
+        <h1>Contact Me</h1>
+        <p className="contact-subtitle">
+          Have a project or engineering role in mind? Feel free to reach out.
+        </p>
+      </div>
+
       <div className="items-container">
-        <div className="contact_wrapper">
-          <p>
-            Got a project waiting to be realized? Let's collaborate and make it
-            happen!
-          </p>
-          <div className="contact-details">
-            <a href={`mailto:${profile.email}`}>
-              <EmailIcon fontSize="small" /> {profile.email}
-            </a>
-            <a href={`tel:${profile.phone.replace(/\s+/g, "")}`}>
-              <PhoneIcon fontSize="small" /> {profile.phone}
-            </a>
-            <span>
-              <LocationOnIcon fontSize="small" /> {profile.location}
-            </span>
-          </div>
-          <Box
-            ref={form}
-            component="form"
-            noValidate
-            autoComplete="off"
-            className="contact-form"
-            onSubmit={sendEmail}
-          >
-            <div className="form-flex">
-              <div className="input-container">
-                <PersonIcon className="input-icon" />
+        <div className="contact-grid">
+          <aside className="contact-info-panel">
+            <div className="info-top">
+              <h2>Get in Touch</h2>
+              <p className="panel-copy">
+                You can reach me directly via email or phone, or send a message
+                using the form.
+              </p>
+
+              <div className="contact-methods">
+                <a className="contact-method" href={`mailto:${profile.email}`}>
+                  <EmailIcon fontSize="small" />
+                  <span>{profile.email}</span>
+                </a>
+
+                <a
+                  className="contact-method"
+                  href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+                >
+                  <PhoneIcon fontSize="small" />
+                  <span>{profile.phone}</span>
+                </a>
+
+                <div className="contact-method">
+                  <LocationOnIcon fontSize="small" />
+                  <span>{profile.location}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="contact-socials">
+              <a
+                href={profile.links.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                title="GitHub"
+              >
+                <GitHubIcon fontSize="small" />
+              </a>
+              <a
+                href={profile.links.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+              >
+                <LinkedInIcon fontSize="small" />
+              </a>
+              <a
+                href={profile.links.leetcode}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LeetCode"
+                title="LeetCode"
+              >
+                <LeetCodeIcon fontSize="small" />
+              </a>
+            </div>
+          </aside>
+
+          <div className="contact-form-panel">
+            <Box
+              ref={form}
+              component="form"
+              noValidate
+              autoComplete="off"
+              className="contact-form"
+              onSubmit={sendEmail}
+            >
+              <div className="form-flex">
                 <TextField
                   required
-                  id="outlined-required"
+                  id="contact-name"
                   label="Your Name"
-                  placeholder="What's your name?"
+                  placeholder="Samuel Maina"
                   value={name}
                   onChange={(e) => {
                     setName(e.target.value);
@@ -140,18 +198,26 @@ function Contact() {
                   }}
                   error={nameError}
                   helperText={
-                    nameError ? "Name must be between 2 and 50 characters" : ""
+                    nameError
+                      ? "Name must be between 2 and 50 characters"
+                      : ""
                   }
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <PersonIcon fontSize="small" />
+                      </InputAdornment>
+                    ),
+                  }}
                   fullWidth
                 />
-              </div>
-              <div className="input-container">
-                <EmailIcon className="input-icon" />
+
                 <TextField
                   required
-                  id="outlined-required"
+                  id="contact-email"
+                  type="email"
                   label="Email"
-                  placeholder="How can I reach you?"
+                  placeholder="you@example.com"
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
@@ -161,33 +227,47 @@ function Contact() {
                   helperText={
                     emailError ? "Please enter a valid email address" : ""
                   }
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <EmailIcon fontSize="small" />
+                      </InputAdornment>
+                    ),
+                  }}
                   fullWidth
                 />
               </div>
-            </div>
-            <div className="input-container">
-              <PhoneIcon className="input-icon" />
-              <PhoneInput
-                international
-                defaultCountry="KE"
-                placeholder="Enter your phone number"
-                value={phone}
-                onChange={(e: any) => {
-                  setPhone(e);
-                  setPhoneError(false);
-                }}
-                className="phone-input"
-              />
-            </div>
-            <div className="input-container">
-              <MessageIcon className="input-icon" />
+
+              <div className="phone-field-wrapper">
+                <label className="phone-label" htmlFor="contact-phone">
+                  Phone Number (Optional)
+                </label>
+                <PhoneInput
+                  id="contact-phone"
+                  international
+                  defaultCountry="KE"
+                  placeholder="Enter your phone number"
+                  value={phone}
+                  onChange={(value: any) => {
+                    setPhone(value || "");
+                    setPhoneError(false);
+                  }}
+                  className={`phone-input ${phoneError ? "phone-input--error" : ""}`}
+                />
+                {phoneError && (
+                  <span className="phone-error-text">
+                    Please enter a valid phone number
+                  </span>
+                )}
+              </div>
+
               <TextField
                 required
-                id="outlined-multiline-static"
+                id="contact-message"
                 label="Message"
-                placeholder="Send me any inquiries or questions"
+                placeholder="Write your message here..."
                 multiline
-                rows={10}
+                rows={5}
                 className="body-form"
                 value={message}
                 onChange={(e) => {
@@ -200,22 +280,33 @@ function Contact() {
                     ? "Message must be between 10 and 1000 characters"
                     : ""
                 }
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment
+                      position="start"
+                      sx={{ alignSelf: "flex-start", mt: 1.5 }}
+                    >
+                      <MessageIcon fontSize="small" />
+                    </InputAdornment>
+                  ),
+                }}
                 fullWidth
               />
-            </div>
-            <Button
-              variant="contained"
-              endIcon={<SendIcon />}
-              type="submit"
-              className="submit-button"
-            >
-              {buttonText}
-            </Button>
-          </Box>
+
+              <Button
+                variant="contained"
+                endIcon={<SendIcon />}
+                type="submit"
+                disabled={isSubmitting}
+                className="submit-button"
+              >
+                {buttonText}
+              </Button>
+            </Box>
+          </div>
         </div>
       </div>
 
-      {/* Feedback Snackbar */}
       <Snackbar
         open={openSnackbar}
         autoHideDuration={6000}

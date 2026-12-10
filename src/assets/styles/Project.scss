@@ -31,34 +31,142 @@
       text-align: left;
 
       &:hover {
-        transform: translateY(-6px);
+        transform: translateY(-4px);
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
       }
 
       .project-media {
         display: flex;
         flex-direction: column;
-        gap: 1rem;
+        gap: 0.9rem;
         margin-bottom: 1.5rem;
 
-        .main-image-link {
-          display: block;
-          overflow: hidden;
-          border-radius: 10px;
-          border: 1px solid rgba(0, 0, 0, 0.08);
+        .project-slider {
+          outline: none;
 
-          img.main-preview {
-            width: 100%;
-            height: auto;
-            max-height: 480px;
-            object-fit: cover;
-            object-position: top;
-            display: block;
-            border-radius: 10px;
-            transition: transform 0.3s ease;
+          &:focus-visible .slider-viewport {
+            box-shadow: 0 0 0 3px rgba(80, 0, 202, 0.35);
+          }
 
-            &:hover {
-              transform: scale(1.02);
+          .slider-viewport {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            background: #f3f4f6;
+
+            .slider-track {
+              display: flex;
+              transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+              will-change: transform;
+
+              .slider-slide {
+                flex: 0 0 100%;
+                min-width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                .main-image-link {
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  width: 100%;
+
+                  img.main-preview {
+                    width: 100%;
+                    height: 440px;
+                    object-fit: contain;
+                    display: block;
+                    margin-bottom: 0;
+                    border-radius: 0;
+
+                    @media (max-width: 640px) {
+                      height: 260px;
+                    }
+                  }
+                }
+              }
+            }
+
+            .slider-arrow {
+              position: absolute;
+              top: 50%;
+              transform: translateY(-50%);
+              z-index: 2;
+              width: 40px;
+              height: 40px;
+              border-radius: 50%;
+              border: 1px solid rgba(255, 255, 255, 0.25);
+              background: rgba(13, 17, 22, 0.72);
+              color: #fff !important;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              cursor: pointer;
+              backdrop-filter: blur(6px);
+              transition: background 0.2s ease, transform 0.2s ease;
+
+              svg {
+                color: #fff !important;
+                font-size: 1.5rem;
+              }
+
+              &:hover {
+                background: #5000ca;
+                transform: translateY(-50%) scale(1.06);
+              }
+
+              &--prev {
+                left: 12px;
+              }
+
+              &--next {
+                right: 12px;
+              }
+            }
+
+            .slider-counter {
+              position: absolute;
+              bottom: 12px;
+              right: 12px;
+              z-index: 2;
+              background: rgba(13, 17, 22, 0.75);
+              color: #fff;
+              font-size: 0.8rem;
+              font-weight: 600;
+              padding: 0.25rem 0.65rem;
+              border-radius: 999px;
+              backdrop-filter: blur(6px);
+              letter-spacing: 0.03em;
+            }
+          }
+
+          .slider-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 0.75rem;
+
+            .slider-dot {
+              width: 9px;
+              height: 9px;
+              border-radius: 999px;
+              border: none;
+              padding: 0;
+              background: #cbd5e1;
+              cursor: pointer;
+              transition: all 0.25s ease;
+
+              &:hover {
+                background: #7b2cbf;
+              }
+
+              &.active {
+                width: 24px;
+                background: #5000ca;
+              }
             }
           }
         }
@@ -67,7 +175,7 @@
           display: flex;
           flex-wrap: wrap;
           gap: 0.6rem;
-          justify-content: flex-start;
+          justify-content: center;
 
           .thumb-btn {
             background: none;
@@ -82,6 +190,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            opacity: 0.7;
 
             img {
               width: 100%;
@@ -92,11 +201,13 @@
             }
 
             &:hover {
+              opacity: 1;
               transform: translateY(-2px);
               border-color: #7b2cbf;
             }
 
             &.active {
+              opacity: 1;
               border-color: #5000ca;
               box-shadow: 0 0 0 2px rgba(80, 0, 202, 0.25);
             }
@@ -196,17 +307,16 @@
         a {
           display: inline-block;
           text-decoration: none;
-          background: green;
-          color: #fff !important;
-          padding: 0.6rem 1.4rem;
+          background: #0d1116;
+          color: #ffffff !important;
+          padding: 0.65rem 1.6rem;
           border-radius: 8px;
           font-weight: 600;
           font-size: 0.95rem;
-          transition: background 0.2s ease, transform 0.2s ease;
+          transition: background 0.2s ease;
 
           &:hover {
-            background: #3e009f;
-            transform: translateY(-2px);
+            background: #24292f;
           }
         }
       }
@@ -223,8 +333,27 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 
       .project-media {
-        .main-image-link {
-          border-color: #30363d;
+        .project-slider {
+          .slider-viewport {
+            border-color: #30363d;
+            background: #0d1116;
+
+            .slider-arrow:hover {
+              background: #7b2cbf;
+            }
+          }
+
+          .slider-dots .slider-dot {
+            background: #30363d;
+
+            &:hover {
+              background: #9333ea;
+            }
+
+            &.active {
+              background: #a855f7;
+            }
+          }
         }
 
         .project-thumbnails .thumb-btn {
@@ -273,10 +402,11 @@
         border-top-color: #30363d;
 
         a {
-          background: green;
+          background: #f0f6fc;
+          color: #0d1116 !important;
 
           &:hover {
-            background: green;
+            background: #d0d7de;
           }
         }
       }
