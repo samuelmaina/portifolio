@@ -8,6 +8,7 @@
     justify-content: flex-start;
     align-items: center;
     width: 100%;
+    box-sizing: border-box;
     padding: 0px 15%;
     min-height: 700px;
     background-image: url("../images/bg-dark.png");
@@ -111,16 +112,24 @@
 
     @media (max-width:768px) {
         .about-section h1 {
-            font-size: 4em !important;
+            font-size: clamp(2.2rem, 9vw, 3.5rem) !important;
+            line-height: 1.1;
             text-align: left;
         }
 
         .about-section p {
+            font-size: 1.15rem;
             text-align: left;
         }
 
+        .about-section .headline-stack {
+            font-size: 0.95rem;
+            line-height: 1.45;
+        }
+
         .container {
-            display: initial;
+            display: flex;
+            margin-top: 56px;
         }
 
         .social_icons {
@@ -128,34 +137,41 @@
         }
 
         .mobile_social_icons {
-            padding-top: 10px;
+            padding-top: 12px;
             display: flex !important;
             flex-direction: row;
-            gap: 10px;
+            gap: 14px;
             color: white;
-    
+
             svg {
                 font-size: 1.8em;
             }
         }
 
         .about-section {
-            padding-top: 150px;
-            display: block;
-            padding-left: 0px;
-            padding-right: 0px;
+            padding: 96px 1.25rem 3rem;
+            min-height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.25rem;
+            background-attachment: scroll;
         }
 
         .about-section .content {
-            width: 90%;
-            padding-left: 5%;
-            padding-right: 5%;
-            padding-bottom: 5%;
+            width: 100%;
+            padding: 0;
         }
 
         .about-section .image-wrapper {
-            padding-left: 5%;
-            width: 100%;
+            padding-left: 0;
+            width: auto;
+
+            img {
+                width: 112px;
+                height: 112px;
+                object-fit: cover;
+            }
         }
     }
 }

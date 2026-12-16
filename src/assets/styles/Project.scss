@@ -2,6 +2,14 @@
   padding: 2rem;
   text-align: center;
 
+  @media (max-width: 768px) {
+    padding: 1.5rem 0.5rem;
+
+    .skills-container {
+      padding: 1rem 0.5rem;
+    }
+  }
+
   .projects-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -14,6 +22,8 @@
 
     @media (max-width: 768px) {
       grid-template-columns: 1fr;
+      padding: 0;
+      gap: 1.25rem;
     }
 
     &.single-project-grid {
@@ -29,6 +39,10 @@
       padding: 2rem;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
       text-align: left;
+
+      @media (max-width: 768px) {
+        padding: 1.25rem;
+      }
 
       &:hover {
         transform: translateY(-4px);
@@ -124,6 +138,19 @@
               &--next {
                 right: 12px;
               }
+
+              @media (max-width: 640px) {
+                width: 34px;
+                height: 34px;
+
+                &--prev {
+                  left: 8px;
+                }
+
+                &--next {
+                  right: 8px;
+                }
+              }
             }
 
             .slider-counter {
@@ -191,6 +218,11 @@
             align-items: center;
             justify-content: center;
             opacity: 0.7;
+
+            @media (max-width: 640px) {
+              width: 56px;
+              height: 38px;
+            }
 
             img {
               width: 100%;
@@ -299,6 +331,7 @@
 
       .links {
         display: flex;
+        flex-wrap: wrap;
         gap: 1.2rem;
         justify-content: flex-start;
         padding-top: 1rem;
@@ -317,6 +350,11 @@
 
           &:hover {
             background: #24292f;
+          }
+
+          @media (max-width: 640px) {
+            width: 100%;
+            text-align: center;
           }
         }
       }
