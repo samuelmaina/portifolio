@@ -66,4 +66,17 @@ describe('Project component', () => {
     fireEvent.keyDown(slider, { key: 'ArrowLeft' });
     expect(screen.getByText('1 / 5')).toBeInTheDocument();
   });
+
+  it('supports touch swipe navigation for mobile screens', () => {
+    render(<Project />);
+    const slider = screen.getByRole('region', { name: /eshe e-health screenshots/i });
+
+    fireEvent.touchStart(slider, { touches: [{ clientX: 250 }] });
+    fireEvent.touchEnd(slider, { changedTouches: [{ clientX: 120 }] });
+    expect(screen.getByText('2 / 5')).toBeInTheDocument();
+
+    fireEvent.touchStart(slider, { touches: [{ clientX: 120 }] });
+    fireEvent.touchEnd(slider, { changedTouches: [{ clientX: 250 }] });
+    expect(screen.getByText('1 / 5')).toBeInTheDocument();
+  });
 });
