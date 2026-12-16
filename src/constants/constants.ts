@@ -141,7 +141,7 @@ export const timeline: TimeLine[] = [
 
       "Implemented automated unit, integration, and end-to-end testing using <strong>JUnit</strong>, <strong>Mockito</strong>, and <strong>REST Assured</strong> to strengthen application reliability and regression testing.",
 
-      "Optimized a tax analysis platform by decoupling components of its monolithic backend into <strong>Kafka-based microservices</strong>, reducing processing latency by <strong>100 milliseconds within two months</strong>. Optimized database performance for read-intensive workloads through targeted indexing. The application was adopted by over <strong>1,000 clients</strong>.",
+      "Optimized a tax analysis platform by decoupling components of its monolithic backend into <strong>Kafka-based microservices</strong>, reducing processing latency by <strong>100 milliseconds within two months</strong>. Optimized database performance for read-intensive workloads through targeted indexing. The platform saw an increase of <strong>20 clients.</strong> .",
 
       "Optimized <strong>React.js</strong> dashboards using memoization, route-based lazy loading, and code splitting, reducing initial page load time by <strong>33%</strong>, from 2.1 seconds to 1.4 seconds.",
 
@@ -215,7 +215,7 @@ export const skills = [
   {
     category: "Problem Solving",
     items: [
-      "Data Structures and Algorithms",
+      "Data Structures and Algorithms - 350+ leetcode problems done",
       "System Design",
     ],
   },
