@@ -8,7 +8,7 @@ import esheLabs from "../assets/images/eshe_labs.png";
 export const profile = {
   name: "Samuel Maina",
   fullName: "Samuel Maina Wanjiru",
-  role: "Mid-Level Software Engineer",
+  role: "Software Engineer",
   headline: "Spring Boot | Node.js | React.js",
   location: "Nairobi, Kenya",
   email: "samuelmainaswe@gmail.com",
@@ -98,7 +98,7 @@ interface TimeLine {
 export const timeline: TimeLine[] = [
   {
     date: "04/2026 – Present",
-    title: "Software Engineer (Freelance)",
+    title: "Full Stack Software Engineer (Freelance)",
     subtitle: "Eshe E-health · Nairobi, Kenya",
     description: [
       "Developing a healthcare platform using <strong>Node.js</strong>, <strong>React.js</strong>, <strong>Tailwind CSS</strong>, and <strong>Amazon RDS (MySQL)</strong>, using Test-Driven Development to connect patients with video consultations, ambulance services, pharmacies, and laboratory services.",
