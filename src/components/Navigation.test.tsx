@@ -23,4 +23,16 @@ describe('Navigation component', () => {
     expect(scrollIntoViewMock).toHaveBeenCalledWith({ behavior: 'smooth' });
     document.body.removeChild(targetEl);
   });
+
+  it('opens the mobile navigation drawer on the right side of the screen', () => {
+    render(<Navigation parentToChild={{ mode: 'dark' }} modeChange={jest.fn()} />);
+
+    const menuButton = screen.getByRole('button', { name: /open drawer/i });
+    fireEvent.click(menuButton);
+
+    const drawerPaper = document.querySelector('.MuiDrawer-paper');
+    expect(drawerPaper).not.toBeNull();
+    expect(drawerPaper).toHaveClass('MuiDrawer-paperAnchorRight');
+    expect(drawerPaper).not.toHaveClass('MuiDrawer-paperAnchorLeft');
+  });
 });
