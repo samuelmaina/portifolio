@@ -12,18 +12,33 @@ import { timeline } from "../constants/constants";
 
 function Timeline() {
   return (
-    <div id="history">
-      <div className="items-container">
-        <h1>Experience</h1>
+    <section id="history" className="section section--soft">
+      <div className="section-inner items-container">
+        <header className="section-header">
+          <span className="section-eyebrow">Career</span>
+          <h1>Experience</h1>
+        </header>
+
         <VerticalTimeline>
           {timeline.map((experience, index) => (
             <VerticalTimelineElement
               key={index}
               className="vertical-timeline-element--work"
-              contentStyle={{ background: "white", color: "rgb(39, 40, 34)" }}
-              contentArrowStyle={{ borderRight: "7px solid  white" }}
+              contentStyle={{
+                background: "var(--surface)",
+                color: "var(--text)",
+                boxShadow: "var(--shadow-md)",
+                borderRadius: "var(--radius-md)",
+              }}
+              contentArrowStyle={{
+                borderRight: "7px solid var(--surface)",
+              }}
               date={experience.date}
-              iconStyle={{ background: "#5000ca", color: "rgb(39, 40, 34)" }}
+              dateClassName="timeline-date"
+              iconStyle={{
+                background: "var(--accent)",
+                color: "var(--on-accent)",
+              }}
               icon={<FontAwesomeIcon icon={faBriefcase} />}
             >
               <h3 className="vertical-timeline-element-title">
@@ -36,7 +51,7 @@ function Timeline() {
                 {experience.description.map((desc, i) => (
                   <li
                     key={i}
-                    dangerouslySetInnerHTML={{ __html: `${desc}<br />` }}
+                    dangerouslySetInnerHTML={{ __html: `${desc}` }}
                   />
                 ))}
               </ul>
@@ -44,7 +59,7 @@ function Timeline() {
           ))}
         </VerticalTimeline>
       </div>
-    </div>
+    </section>
   );
 }
 

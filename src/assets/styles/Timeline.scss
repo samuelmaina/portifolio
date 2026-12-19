@@ -1,88 +1,229 @@
-.vertical-timeline span {
-    color: white;
-    font-family: 'Courier Prime', monospace;
+/* Experience timeline */
+
+#history .vertical-timeline {
+  padding: 0;
 }
 
-.vertical-timeline p {
-    color: rgb(39, 40, 34);
+#history .vertical-timeline::before {
+  width: 3px;
+  background: var(--border-strong);
 }
 
-.vertical-timeline-element p {
-    color: rgb(39, 40, 34);
+.vertical-timeline-element-content {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-md) !important;
 }
 
-.vertical-timeline-element h3 {
-    color: rgb(39, 40, 34);
+.vertical-timeline-element-content-arrow {
+  border-right-color: var(--surface) !important;
 }
 
-.vertical-timeline-element h4 {
-    color: rgb(39, 40, 34);
+.vertical-timeline-element-icon {
+  box-shadow: 0 0 0 4px var(--bg-soft), var(--shadow-sm) !important;
 }
 
-.vertical-timeline-element span {
-    color: rgb(39, 40, 34);
+.vertical-timeline-element-icon .svg-inline--fa {
+  color: var(--on-accent);
+  font-size: 1rem;
 }
 
-.vertical-timeline-element .vertical-timeline-element-date {
-    color: white;
+.vertical-timeline-element-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-strong);
 }
 
-.svg-inline--fa {
-    color: white;
+.vertical-timeline-element-subtitle {
+  margin: 0 0 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-text);
 }
 
-@media screen and (max-width: 1170px) {
-    .vertical-timeline-element .vertical-timeline-element-date {
-        color: rgb(39, 40, 34);
-    }
+.vertical-timeline-element ul {
+  margin: 0;
+  padding-left: 1.15rem;
 }
 
-.vertical-timeline-element-date {
-    font-size: 1.25rem !important;
-    font-weight: 600 !important;
-    color: #4a5568 !important;
-    padding: 0 1rem !important;
+.vertical-timeline-element li {
+  margin-bottom: 0.55rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.vertical-timeline-element li:last-child {
+  margin-bottom: 0;
+}
+
+.vertical-timeline-element li strong {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.vertical-timeline-element .vertical-timeline-element-date,
+.timeline-date {
+  margin: 0;
+  padding: 0 0.5rem;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 1169px) {
+  .vertical-timeline-element .vertical-timeline-element-date {
+    padding: 0.5rem 0 0 !important;
+    color: var(--text-muted) !important;
   }
-  
-  @media (min-width: 768px) {
-    .vertical-timeline-element-date {
-      font-size: 1.5rem !important;
-    }
+}
+
+/* Education card */
+
+.education-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.education-card {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.education-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.education-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.education-icon .svg-inline--fa {
+  font-size: 1.3rem;
+  color: var(--accent-text);
+}
+
+.education-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.education-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.education-top h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.education-school {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.education-date {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.education-card ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.education-card li {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.education-card li:last-child {
+  margin-bottom: 0;
+}
+
+.education-card li strong {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .vertical-timeline {
+    padding: 0;
   }
 
-  @media (max-width: 768px) {
-    .vertical-timeline {
-      padding: 1rem 0;
-    }
-
-    .vertical-timeline-element-content {
-      padding: 1.15rem !important;
-    }
-
-    .vertical-timeline-element h3 {
-      font-size: 1.1rem;
-      line-height: 1.35;
-    }
-
-    .vertical-timeline-element h4 {
-      font-size: 0.95rem;
-      line-height: 1.35;
-    }
-
-    .vertical-timeline-element ul {
-      padding-left: 1.15rem;
-      margin: 0.75rem 0;
-    }
-
-    .vertical-timeline-element li {
-      font-size: 0.93rem;
-      line-height: 1.55;
-      margin-bottom: 0.5rem;
-      overflow-wrap: break-word;
-    }
-
-    .vertical-timeline-element-date {
-      font-size: 0.95rem !important;
-      padding: 0.5rem 0 0 !important;
-    }
+  .vertical-timeline-element-content {
+    padding: 1.15rem !important;
   }
+
+  .vertical-timeline-element-title {
+    font-size: 1.08rem;
+  }
+
+  .vertical-timeline-element-subtitle {
+    font-size: 0.92rem;
+  }
+
+  .vertical-timeline-element ul {
+    padding-left: 1.05rem;
+  }
+
+  .vertical-timeline-element li {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+
+  .vertical-timeline-element .vertical-timeline-element-date {
+    font-size: 0.85rem !important;
+  }
+
+  .education-card {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .education-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+}
