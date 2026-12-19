@@ -1,15 +1,21 @@
+.hero {
+  position: relative;
+  width: 100%;
+}
+
 .about-section {
   position: relative;
+  z-index: 2;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 4rem;
   width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   box-sizing: border-box;
-  padding: 9rem 1.25rem 5rem;
+  padding: 9rem max(1.25rem, calc((100% - 1120px) / 2 + 1.25rem)) 5rem;
   min-height: 88vh;
   background-image: radial-gradient(
       560px 320px at 85% 12%,
@@ -28,32 +34,10 @@
 }
 
 .about-section .content {
+  position: relative;
   max-width: 640px;
   text-align: left;
   z-index: 2;
-}
-
-.availability {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-
-.availability-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .about-section .content h1 {
