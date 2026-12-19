@@ -38,10 +38,6 @@ function Main({ mode = "dark" }: MainProps) {
       <ParticleField mode={mode} />
       <div className="about-section">
         <div className="content">
-          <span className="availability">
-            <span className="availability-dot" />
-            Available for new opportunities
-          </span>
           <h1>{profile.name}</h1>
           <p className="role">{profile.role}</p>
           <p className="headline-stack">{profile.headline}</p>
