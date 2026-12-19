@@ -1,4 +1,3 @@
-
 /**
  * Copyright (c) 2026 Samuel Maina. All rights reserved.
  * This file contains personal portfolio content.
@@ -14,7 +13,7 @@ import esheLabs from "../assets/images/eshe_labs.png";
 export const profile = {
   name: "Samuel Maina",
   fullName: "Samuel Maina Wanjiru",
-  role: "Software Engineer",
+  role: "Mid-Level Software Engineer",
   headline: "Spring Boot | Node.js | React.js",
   location: "Nairobi, Kenya",
   email: "samuelmainaswe@gmail.com",
@@ -44,24 +43,18 @@ export const projects: Project[] = [
     title: "Eshe E-health",
     description: [
       "Developing a healthcare platform using <strong>Node.js</strong>, <strong>React.js</strong>, <strong>Tailwind CSS</strong>, and <strong>Amazon RDS (MySQL)</strong>, connecting patients with video consultations, ambulance services, pharmacies, and laboratory services.",
-      
+
       "Implemented <strong>WebRTC</strong>-based video consultations with an AI-assisted clinical documentation workflow using the <strong>OpenAI API</strong>, <strong>Python</strong>, and <strong>AWS OpenSearch</strong> to support voice-to-notes transcription, symptom recording, and retrieval through RAG pipelines.",
-      
+
       "Developed backend and frontend onboarding portals for laboratories, ambulance providers, and doctors. Implemented asynchronous processing of large KYC and compliance documents using Node.js streams (<strong>fs.createReadStream</strong>) to maintain responsive API performance.",
-      
+
       "Implemented a feed suggestion API recommending nearby doctors, pharmacies, and laboratories based on patient ratings, reducing search friction and contributing to an additional <strong>KSh 200,000 in monthly product sales</strong>.",
-      
+
       "Developed administration dashboards for laboratories, ambulance providers, and pharmacies, enabling administrators to manage sub-administrators, products, orders, and sales independently.",
-      
+
       "Diagnosed and resolved React Native mobile application stability issues by expanding automated test coverage to <strong>90% using Jest</strong>, reducing reported crashes from 5 per 200 users to zero across Eshe (1,000+ downloads) and Eshe Doctor (50+ downloads).",
     ],
-    images: [
-      esheHero,
-      esheServices,
-      esheLabs,
-      esheDoctorApp,
-      esheUserApp,
-    ],
+    images: [esheHero, esheServices, esheLabs, esheDoctorApp, esheUserApp],
     tags: [
       "Node.js",
       "React.js",
@@ -199,11 +192,7 @@ export const skills = [
   },
   {
     category: "Frontend",
-    items: [
-      "TypeScript",
-      "React.js",
-      "Tailwind CSS",
-    ],
+    items: ["TypeScript", "React.js", "Tailwind CSS"],
   },
   {
     category: "Testing, Cloud & Tooling",
