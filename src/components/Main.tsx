@@ -2,6 +2,7 @@ import React from "react";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import LeetCodeIcon from "./LeetCodeIcon";
+import ParticleField from "./ParticleField";
 import { profile } from "../constants/constants";
 import "../assets/styles/Main.scss";
 
@@ -13,7 +14,11 @@ const socialLinks = [
   { href: profile.links.leetcode, label: "LeetCode", Icon: LeetCodeIcon },
 ];
 
-function Main() {
+interface MainProps {
+  mode?: string;
+}
+
+function Main({ mode = "dark" }: MainProps) {
   const renderSocialLinks = () =>
     socialLinks.map(({ href, label, Icon }) => (
       <a
@@ -31,6 +36,7 @@ function Main() {
   return (
     <header className="container" id="top">
       <div className="about-section">
+        <ParticleField mode={mode} />
         <div className="content">
           <span className="availability">
             <span className="availability-dot" />

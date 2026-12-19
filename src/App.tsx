@@ -36,7 +36,7 @@ function App() {
     >
       <Navigation parentToChild={{ mode }} modeChange={handleModeChange} />
       <FadeIn transitionDuration={700}>
-        <Main />
+        <Main mode={mode} />
         <Expertise />
         <Timeline />
         <Education />
