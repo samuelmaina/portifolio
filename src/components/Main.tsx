@@ -34,9 +34,9 @@ function Main({ mode = "dark" }: MainProps) {
     ));
 
   return (
-    <header className="container" id="top">
+    <header className="container hero" id="top">
+      <ParticleField mode={mode} />
       <div className="about-section">
-        <ParticleField mode={mode} />
         <div className="content">
           <span className="availability">
             <span className="availability-dot" />

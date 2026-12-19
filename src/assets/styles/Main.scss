@@ -1,5 +1,11 @@
+.hero {
+  position: relative;
+  width: 100%;
+}
+
 .about-section {
   position: relative;
+  z-index: 2;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -28,6 +34,7 @@
 }
 
 .about-section .content {
+  position: relative;
   max-width: 640px;
   text-align: left;
   z-index: 2;
