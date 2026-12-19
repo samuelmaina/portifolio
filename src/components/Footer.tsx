@@ -46,7 +46,7 @@ function Footer() {
         >
           {profile.name}
         </a>{" "}
-        with 💜
+        with 💚
       </p>
     </footer>
   );
