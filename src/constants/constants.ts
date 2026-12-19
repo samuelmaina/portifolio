@@ -1,4 +1,10 @@
 
+/**
+ * Copyright (c) 2026 Samuel Maina. All rights reserved.
+ * This file contains personal portfolio content.
+ * Do not copy, reuse, or republish it without written permission.
+ */
+
 import esheHero from "../assets/images/eshe_hero.png";
 import esheServices from "../assets/images/eshe_services.png";
 import esheDoctorApp from "../assets/images/eshe_doctor_app.png";

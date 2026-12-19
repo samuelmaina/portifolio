@@ -91,6 +91,22 @@ Samuel Maina - Software Engineer, Nairobi, Kenya
 - LeetCode: https://leetcode.com/u/samuelmayna/
 - Email: samuelmainaswe@gmail.com
 
+## Copyright and usage
+
+Copyright (c) 2026 Samuel Maina. All rights reserved.
+
+The MIT License covers the source code in this repository only. It does not cover the personal content or images. Personal content includes:
+
+- Profile, biography, contact details, and social links
+- Career history, achievements, skills, and education details
+- Project descriptions and project screenshots
+- Profile photos and other images in `src/assets/images`
+- The content of `src/constants/constants.ts`
+
+Do not copy, republish, or reuse this personal content or these images without written permission from Samuel Maina. You may link to this repository or to the live portfolio.
+
+For permission requests, contact samuelmainaswe@gmail.com.
+
 ## License
 
-MIT License. See `LICENSE`.
+MIT License for the source code. See `LICENSE`.

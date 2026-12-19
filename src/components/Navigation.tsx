@@ -148,6 +148,7 @@ function Navigation({ parentToChild, modeChange }: any) {
       <nav>
         <Drawer
           variant="temporary"
+          anchor="right"
           open={mobileOpen}
           onClose={handleDrawerToggle}
           ModalProps={{
