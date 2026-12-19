@@ -29,21 +29,39 @@ function Main() {
     ));
 
   return (
-    <div className="container">
+    <header className="container" id="top">
       <div className="about-section">
+        <div className="content">
+          <span className="availability">
+            <span className="availability-dot" />
+            Available for new opportunities
+          </span>
+          <h1>{profile.name}</h1>
+          <p className="role">{profile.role}</p>
+          <p className="headline-stack">{profile.headline}</p>
+          <p className="hero-copy">
+            I build reliable, scalable backend systems and clean web
+            interfaces. Based in {profile.location}.
+          </p>
+
+          <div className="hero-actions">
+            <a className="btn btn-primary" href="#projects">
+              View Projects
+            </a>
+            <a className="btn btn-ghost" href="#contact">
+              Get in Touch
+            </a>
+          </div>
+
+          <div className="social_icons">{renderSocialLinks()}</div>
+          <div className="mobile_social_icons">{renderSocialLinks()}</div>
+        </div>
+
         <div className="image-wrapper">
           <img src={dp} alt={profile.fullName} />
         </div>
-        <div className="content">
-          <div className="social_icons">{renderSocialLinks()}</div>
-          <h1>{profile.name}</h1>
-          <p>{profile.role}</p>
-          <p className="headline-stack">{profile.headline}</p>
-
-          <div className="mobile_social_icons">{renderSocialLinks()}</div>
-        </div>
       </div>
-    </div>
+    </header>
   );
 }
 
