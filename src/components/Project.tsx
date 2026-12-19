@@ -14,7 +14,9 @@ const emphasizeSkills = (description: string, skills: string[]): string => {
 };
 
 const Project: React.FC = () => {
-  const [activeImageIndex, setActiveImageIndex] = useState<{ [key: number]: number }>({});
+  const [activeImageIndex, setActiveImageIndex] = useState<{
+    [key: number]: number;
+  }>({});
   const touchStartX = useRef<number | null>(null);
 
   const goToSlide = (projectId: number, total: number, nextIndex: number) => {
@@ -23,17 +25,30 @@ const Project: React.FC = () => {
   };
 
   return (
-    <div className="projects-container container" id="projects">
-      <div className="skills-container">
-        <h1>Projects</h1>
-        <div className={`projects-grid ${projects.length === 1 ? "single-project-grid" : ""}`}>
+    <section className="section section--soft" id="projects">
+      <div className="section-inner projects-container">
+        <header className="section-header">
+          <span className="section-eyebrow">Selected work</span>
+          <h1>Projects</h1>
+          <p className="section-subtitle">
+            A selection of products and systems I have designed and built.
+          </p>
+        </header>
+
+        <div
+          className={`projects-grid ${
+            projects.length === 1 ? "single-project-grid" : ""
+          }`}
+        >
           {projects.map((project) => {
             const totalImages = project.images.length;
             const currentImgIndex = activeImageIndex[project.id] || 0;
 
             return (
-              <div
-                className={`project ${projects.length === 1 ? "featured-project" : ""}`}
+              <article
+                className={`project ${
+                  projects.length === 1 ? "featured-project" : ""
+                }`}
                 key={project.id}
               >
                 <div className="project-media">
@@ -57,14 +72,18 @@ const Project: React.FC = () => {
                       touchStartX.current = e.touches[0].clientX;
                     }}
                     onTouchEnd={(e) => {
-                      if (touchStartX.current === null || totalImages <= 1) return;
-                      const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+                      if (touchStartX.current === null || totalImages <= 1)
+                        return;
+                      const deltaX =
+                        e.changedTouches[0].clientX - touchStartX.current;
                       touchStartX.current = null;
                       if (Math.abs(deltaX) > 40) {
                         goToSlide(
                           project.id,
                           totalImages,
-                          deltaX < 0 ? currentImgIndex + 1 : currentImgIndex - 1
+                          deltaX < 0
+                            ? currentImgIndex + 1
+                            : currentImgIndex - 1
                         );
                       }
                     }}
@@ -72,7 +91,9 @@ const Project: React.FC = () => {
                     <div className="slider-viewport">
                       <div
                         className="slider-track"
-                        style={{ transform: `translateX(-${currentImgIndex * 100}%)` }}
+                        style={{
+                          transform: `translateX(-${currentImgIndex * 100}%)`,
+                        }}
                       >
                         {project.images.map((img, idx) => (
                           <div className="slider-slide" key={idx}>
@@ -99,7 +120,11 @@ const Project: React.FC = () => {
                             type="button"
                             className="slider-arrow slider-arrow--prev"
                             onClick={() =>
-                              goToSlide(project.id, totalImages, currentImgIndex - 1)
+                              goToSlide(
+                                project.id,
+                                totalImages,
+                                currentImgIndex - 1
+                              )
                             }
                             aria-label="Previous slide"
                           >
@@ -109,7 +134,11 @@ const Project: React.FC = () => {
                             type="button"
                             className="slider-arrow slider-arrow--next"
                             onClick={() =>
-                              goToSlide(project.id, totalImages, currentImgIndex + 1)
+                              goToSlide(
+                                project.id,
+                                totalImages,
+                                currentImgIndex + 1
+                              )
                             }
                             aria-label="Next slide"
                           >
@@ -128,10 +157,16 @@ const Project: React.FC = () => {
                           <button
                             key={idx}
                             type="button"
-                            className={`slider-dot ${idx === currentImgIndex ? "active" : ""}`}
-                            onClick={() => goToSlide(project.id, totalImages, idx)}
+                            className={`slider-dot ${
+                              idx === currentImgIndex ? "active" : ""
+                            }`}
+                            onClick={() =>
+                              goToSlide(project.id, totalImages, idx)
+                            }
                             aria-label={`Go to slide ${idx + 1}`}
-                            aria-current={idx === currentImgIndex ? "true" : undefined}
+                            aria-current={
+                              idx === currentImgIndex ? "true" : undefined
+                            }
                           />
                         ))}
                       </div>
@@ -144,7 +179,9 @@ const Project: React.FC = () => {
                         <button
                           key={idx}
                           type="button"
-                          className={`thumb-btn ${idx === currentImgIndex ? "active" : ""}`}
+                          className={`thumb-btn ${
+                            idx === currentImgIndex ? "active" : ""
+                          }`}
                           onClick={() => goToSlide(project.id, totalImages, idx)}
                           aria-label={`View screenshot ${idx + 1}`}
                         >
@@ -199,12 +236,12 @@ const Project: React.FC = () => {
                     </a>
                   )}
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

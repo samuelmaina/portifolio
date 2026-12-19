@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import CssBaseline from "@mui/material/CssBaseline";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import Divider from "@mui/material/Divider";
 import Drawer from "@mui/material/Drawer";
@@ -16,16 +15,17 @@ import ListItemText from "@mui/material/ListItemText";
 import MenuIcon from "@mui/icons-material/Menu";
 import Toolbar from "@mui/material/Toolbar";
 
-const drawerWidth = 240;
+const drawerWidth = 260;
 const navItems = [
   ["Experience", "history"],
   ["Education", "education"],
-["Projects", "projects"],
+  ["Projects", "projects"],
   ["Contact", "contact"],
 ];
 
 function Navigation({ parentToChild, modeChange }: any) {
   const { mode } = parentToChild;
+  const isDark = mode === "dark";
 
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
   const [scrolled, setScrolled] = useState<boolean>(false);
@@ -38,45 +38,44 @@ function Navigation({ parentToChild, modeChange }: any) {
     const handleScroll = () => {
       const navbar = document.getElementById("navigation");
       if (navbar) {
-        const scrolled = window.scrollY > navbar.clientHeight;
-        setScrolled(scrolled);
+        setScrolled(window.scrollY > navbar.clientHeight);
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
   const scrollToSection = (section: string) => {
-    console.log(section);
-    const expertiseElement = document.getElementById(section);
-    if (expertiseElement) {
-      expertiseElement.scrollIntoView({ behavior: "smooth" });
-      console.log("Scrolling to:", expertiseElement); // Debugging: Ensure the element is found
-    } else {
-      console.error("Element with id " + section + " not found"); // Debugging: Log error if element is not found
+    const target = document.getElementById(section);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
     }
+  };
+
+  const scrollToTop = (e: React.MouseEvent) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const drawer = (
     <Box
       className="navigation-bar-responsive"
       onClick={handleDrawerToggle}
-      sx={{ textAlign: "center" }}
+      sx={{ textAlign: "center", height: "100%" }}
     >
       <p className="mobile-menu-top">
         <ListIcon />
         Menu
       </p>
-      <Divider />
+      <Divider sx={{ borderColor: "var(--border)" }} />
       <List>
         {navItems.map((item) => (
           <ListItem key={item[0]} disablePadding>
             <ListItemButton
-              sx={{ textAlign: "center" }}
+              sx={{ textAlign: "center", py: 1.5, px: 2 }}
               onClick={() => scrollToSection(item[1])}
             >
               <ListItemText primary={item[0]} />
@@ -89,53 +88,78 @@ function Navigation({ parentToChild, modeChange }: any) {
 
   return (
     <Box sx={{ display: "flex" }}>
-      <CssBaseline />
       <AppBar
         component="nav"
         id="navigation"
+        elevation={0}
         className={`navbar-fixed-top${scrolled ? " scrolled" : ""}`}
       >
         <Toolbar className="navigation-bar">
-          <IconButton
-            color="inherit"
-            aria-label="open drawer"
-            edge="start"
-            onClick={handleDrawerToggle}
-            sx={{ mr: 2, display: { sm: "none" } }}
+          <a
+            className="nav-brand"
+            href="#top"
+            onClick={scrollToTop}
+            aria-label="Back to top"
           >
-            <MenuIcon />
-          </IconButton>
-          {mode === "dark" ? (
-            <LightModeIcon onClick={() => modeChange()} />
-          ) : (
-            <DarkModeIcon onClick={() => modeChange()} />
-          )}
-          <Box sx={{ display: { xs: "none", sm: "block" } }}>
-            {navItems.map((item) => (
-              <Button
-                key={item[0]}
-                onClick={() => scrollToSection(item[1])}
-                sx={{ color: "#fff" }}
-              >
-                {item[0]}
-              </Button>
-            ))}
+            <span className="nav-brand-mark">SM</span>
+            <span className="nav-brand-name">Samuel Maina</span>
+          </a>
+
+          <Box className="nav-actions">
+            <Box
+              className="nav-links"
+              sx={{ display: { xs: "none", sm: "flex" } }}
+            >
+              {navItems.map((item) => (
+                <Button
+                  key={item[0]}
+                  className="nav-link"
+                  onClick={() => scrollToSection(item[1])}
+                >
+                  {item[0]}
+                </Button>
+              ))}
+            </Box>
+
+            <IconButton
+              className="theme-toggle"
+              aria-label={
+                isDark ? "Switch to light mode" : "Switch to dark mode"
+              }
+              title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              onClick={() => modeChange()}
+            >
+              {isDark ? <LightModeIcon /> : <DarkModeIcon />}
+            </IconButton>
+
+            <IconButton
+              color="inherit"
+              aria-label="open drawer"
+              edge="end"
+              onClick={handleDrawerToggle}
+              sx={{ display: { sm: "none" } }}
+            >
+              <MenuIcon />
+            </IconButton>
           </Box>
         </Toolbar>
       </AppBar>
+
       <nav>
         <Drawer
           variant="temporary"
           open={mobileOpen}
           onClose={handleDrawerToggle}
           ModalProps={{
-            keepMounted: true, // Better open performance on mobile.
+            keepMounted: true,
           }}
           sx={{
             display: { xs: "block", sm: "none" },
             "& .MuiDrawer-paper": {
               boxSizing: "border-box",
               width: drawerWidth,
+              background: "var(--surface)",
+              color: "var(--text)",
             },
           }}
         >

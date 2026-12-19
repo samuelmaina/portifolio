@@ -1,14 +1,53 @@
 footer {
-    text-align: center;
-    padding: 2.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+  text-align: center;
 
-    svg {
-        width: 1.1em !important;
-        height: 1.1em !important;
-        margin-right: 10px;
-    }
+  > div {
+    display: flex;
+    gap: 0.65rem;
+  }
 
-    p {
-        font-size: 0.8em;
+  > div a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted) !important;
+    transition: transform 0.2s ease, border-color 0.2s ease,
+      background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text) !important;
     }
+  }
+
+  svg {
+    width: 1.1em !important;
+    height: 1.1em !important;
+    color: inherit !important;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  p a {
+    color: var(--accent-text);
+    font-weight: 600;
+  }
 }

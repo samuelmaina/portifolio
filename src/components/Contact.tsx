@@ -106,8 +106,9 @@ function Contact() {
   };
 
   return (
-    <div id="contact">
+    <section id="contact" className="section">
       <div className="contact-header">
+        <span className="section-eyebrow">Let's talk</span>
         <h1>Contact Me</h1>
         <p className="contact-subtitle">
           Have a project or engineering role in mind? Feel free to reach out.
@@ -321,7 +322,7 @@ function Contact() {
             : "Failed to send message. Please try again."}
         </Alert>
       </Snackbar>
-    </div>
+    </section>
   );
 }
 
