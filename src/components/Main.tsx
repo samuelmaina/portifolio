@@ -47,9 +47,6 @@ function Main({ mode = "dark" }: MainProps) {
           </p>
 
           <div className="hero-actions">
-            <a className="btn btn-primary" href="#projects">
-              View Projects
-            </a>
             <a className="btn btn-ghost" href="#contact">
               Get in Touch
             </a>
