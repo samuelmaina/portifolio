@@ -42,15 +42,9 @@ function Main({ mode = "dark" }: MainProps) {
           <p className="role">{profile.role}</p>
           <p className="headline-stack">{profile.headline}</p>
           <p className="hero-copy">
-            I build reliable, scalable backend systems and clean web
-            interfaces. Based in {profile.location}.
+            I build reliable, scalable backend systems and clean web interfaces.
+            Based in {profile.location}.
           </p>
-
-          <div className="hero-actions">
-            <a className="btn btn-ghost" href="#contact">
-              Get in Touch
-            </a>
-          </div>
 
           <div className="social_icons">{renderSocialLinks()}</div>
           <div className="mobile_social_icons">{renderSocialLinks()}</div>
