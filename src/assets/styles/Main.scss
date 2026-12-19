@@ -12,10 +12,10 @@
   justify-content: space-between;
   gap: 4rem;
   width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   box-sizing: border-box;
-  padding: 9rem 1.25rem 5rem;
+  padding: 9rem max(1.25rem, calc((100% - 1120px) / 2 + 1.25rem)) 5rem;
   min-height: 88vh;
   background-image: radial-gradient(
       560px 320px at 85% 12%,
