@@ -119,7 +119,7 @@ export const timeline: TimeLine[] = [
     title: "Mid-Level Backend Software Engineer",
     subtitle: "Tanda · Nairobi, Kenya",
     description: [
-      "Tanda Africa is a fintech company providing mobile wallets and payment services for businesses across mobile money, banks, and outlet tills (Dealroom enterprise value: <strong>$80–120M</strong>).",
+      "Tanda Africa is a fintech company providing mobile wallets and payment services for businesses across mobile money, banks, and outlet tills.",
 
       "Worked on payout and withdrawal across <strong>8 Spring Boot and Kafka microservices</strong> (using <strong>Azure Database for MySQL</strong>) for supplier payments, merchant disbursements, and general payouts, supporting <strong>$20M (~KES 2.589B)</strong> in volume for the first year without double spends on timeouts; validated the architecture with <strong>Test-Driven Development (TDD)</strong>, <strong>Testcontainers</strong>, <strong>WireMock</strong>, and <strong>Gatling/k6</strong> load tests.",
 
@@ -157,7 +157,7 @@ export const timeline: TimeLine[] = [
     title: "Junior Full Stack and Machine Learning Software Engineer",
     subtitle: "Ersilia Open-Source Initiative · Barcelona, Spain (Remote)",
     description: [
-      "Ersilia Open Source Initiative is a Spanish tech nonprofit building open-source AI tools for drug discovery in the Global South, funded by research grants and philanthropy (estimated valuation: <strong>~$2.5M</strong>).",
+      "Ersilia Open Source Initiative is a Spanish tech nonprofit building open-source AI tools for drug discovery in the Global South, funded by research grants and philanthropy.",
 
       "Contributed to the development and enhancement of <strong>ErsiliaHub</strong>, an open-source drug discovery machine learning model consumption platform built in <strong>Node.js</strong>, <strong>React.js</strong> and <strong>MongoDB</strong>, supporting the consumption of over <strong>100 models</strong> by organizations in Cameroon and other Global South nations.",
 
