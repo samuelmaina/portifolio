@@ -18,7 +18,7 @@ describe('Timeline component', () => {
 
   it('renders healthcare and wallet details in descriptions', () => {
     render(<Timeline />);
-    expect(screen.getByText(/healthcare platform/i)).toBeInTheDocument();
-    expect(screen.getByText(/digital wallet infrastructure/i)).toBeInTheDocument();
+    expect(screen.getByText(/telehealth/i)).toBeInTheDocument();
+    expect(screen.getByText(/mobile wallets and payment services/i)).toBeInTheDocument();
   });
 });
