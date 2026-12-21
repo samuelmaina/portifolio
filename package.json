@@ -63,8 +63,11 @@
     "@babel/preset-react": "^7.0.0",
     "@types/react-vertical-timeline-component": "^3.3.6",
     "@types/three": "0.160.0",
+    "autoprefixer": "^10.4.21",
     "babel-plugin-styled-components": "^2.1.4",
-    "eslint": "^8.0.0"
+    "eslint": "^8.0.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17"
   },
   "engines": {
     "node": ">=20.x"

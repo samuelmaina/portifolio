@@ -1,5 +1,4 @@
 import React from "react";
-import "../assets/styles/Achievements.scss";
 import {
   Card,
   CardContent,
@@ -9,9 +8,6 @@ import {
   Chip,
   Divider,
   Button,
-  List,
-  ListItem,
-  ListItemText,
   useTheme,
 } from "@mui/material";
 import { motion } from "framer-motion";
@@ -69,53 +65,51 @@ const data: Achievement[] = [
 // Helper component to render details as bullet points
 const AchievementDetails: React.FC<{ details: string[] }> = ({ details }) => {
   return (
-    <List dense sx={{ py: 0 }}>
+    <ul className="m-0 list-none p-0 text-left">
       {details.map((bullet, index) => (
-        <ListItem key={index} sx={{ py: 0.5, alignItems: "flex-start" }}>
-          <ListItemText
-            primary={
-              <Typography
-                component="div"
-                variant="body1"
-                dangerouslySetInnerHTML={{ __html: `• ${bullet}` }}
-                sx={{
-                  fontSize: "1.05rem",
-                  lineHeight: 1.6,
-                  "& strong": {
-                    color: "primary.main",
-                    fontWeight: 600,
-                  },
-                }}
-              />
-            }
-            sx={{ my: 0 }}
+        <li
+          key={index}
+          className="relative mb-2 pl-6 last:mb-0 before:absolute before:left-0 before:text-[1.2rem] before:text-[#007bff] before:content-['•']"
+        >
+          <span
+            className="block text-[1.05rem] leading-[1.6] [&_strong]:font-semibold [&_strong]:text-[#1976d2]"
+            dangerouslySetInnerHTML={{ __html: bullet }}
           />
-        </ListItem>
+        </li>
       ))}
-    </List>
+    </ul>
   );
 };
 
 // Main Achievements component
 const Achievements: React.FC = () => {
-  const theme = useTheme();
+  useTheme();
 
   return (
-    <div className="achievements-container container" id="achievements">
-      <div className="skills-container">
-        <h1>Achievements And Certifications</h1>
+    <div
+      className="achievements-container mx-auto flex w-full flex-col items-center px-5 py-10 text-center"
+      id="achievements"
+    >
+      <div className="w-full max-w-[1120px]">
+        <h1 className="mb-8 text-[2.5rem] font-extrabold text-text-strong">
+          Achievements And Certifications
+        </h1>
         <Grid container spacing={3}>
           {data.map((achievement, index) => (
             <Grid item xs={12} sm={6} md={4} key={index}>
               <motion.div
+                className="h-full"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                <Card className="achievement-card">
+                <Card className="achievement-card h-full rounded-lg border border-border bg-surface shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                   <CardContent>
-                    <Typography variant="h6" className="achievement-text">
+                    <Typography
+                      variant="h6"
+                      className="achievement-text font-bold"
+                    >
                       <Link
                         href={achievement.link}
                         target="_blank"
@@ -130,20 +124,18 @@ const Achievements: React.FC = () => {
                       label={achievement.org}
                       variant="outlined"
                       size="medium"
-                      className="org-chip"
-                      sx={{ margin: "8px 0" }}
+                      className="org-chip my-2 border-[#1976d2] text-[#1976d2]"
                     />
-                    <Divider className="divider" />
+                    <Divider className="divider my-4 bg-[#ddd]" />
                     <AchievementDetails details={achievement.details} />
                     <Button
                       variant="contained"
                       color="primary"
                       fullWidth
-                      className="submit-button"
+                      className="submit-button mt-4"
                       href={achievement.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      sx={{ marginTop: "16px" }}
                     >
                       Verify
                     </Button>
