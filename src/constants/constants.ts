@@ -222,4 +222,11 @@ export const skills = [
     category: "AI & Search",
     items: ["OpenAI API", "RAG pipelines", "AWS OpenSearch", "Claude Code Pro"],
   },
+  {
+    category: "Problem Solving & Design",
+    items: [
+      "LeetCode 350+ questions",
+      "Architectural Patterns and Best Practices"
+    ],
+  },
 ];

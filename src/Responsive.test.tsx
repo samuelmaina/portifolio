@@ -30,7 +30,7 @@ describe('Mobile responsiveness', () => {
     expect(expertiseSource).toMatch(/whitespace-normal/);
 
     const { container } = render(<Expertise />);
-    expect(container.querySelectorAll('.flex-chips').length).toBe(5);
+    expect(container.querySelectorAll('.flex-chips').length).toBe(6);
   });
 
   it('reduces project and contact padding and makes submit button full-width on mobile', () => {
