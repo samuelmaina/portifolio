@@ -62,8 +62,8 @@ The production build is written to `build/`. The `predeploy` and `deploy` script
 src/
   components/        UI sections, Three.js particle field, timeline, slider, contact form
   constants/         Profile, experience, education, projects, and skills content
-  assets/styles/     SCSS styles per section and global theme variables
   assets/images/     Project screenshots and profile images
+  tailwind.css       Tailwind entry (theme tokens live in tailwind.config.js)
   *.test.tsx         Component and responsive behavior tests
 public/
   _redirects         SPA fallback rule for static hosting

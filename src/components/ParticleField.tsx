@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from "react";
 import type * as ThreeTypes from "three";
-import "../assets/styles/ParticleField.scss";
 
 interface ParticleFieldProps {
   mode?: string;
@@ -328,7 +327,11 @@ const ParticleField: React.FC<ParticleFieldProps> = ({ mode = "dark" }) => {
   }, [mode]);
 
   return (
-    <div className="particle-field" ref={containerRef} aria-hidden="true" />
+    <div
+      className="particle-field pointer-events-none absolute inset-0 z-[1] h-full w-full overflow-hidden opacity-90 max-md:opacity-75 [&_canvas]:block [&_canvas]:!h-full [&_canvas]:!w-full"
+      ref={containerRef}
+      aria-hidden="true"
+    />
   );
 };
 

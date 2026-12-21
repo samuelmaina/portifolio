@@ -10,7 +10,6 @@ import {
   Education,
 } from "./components";
 import FadeIn from "./components/FadeIn";
-import "./index.scss";
 
 function App() {
   const [mode, setMode] = useState<string>("dark");
@@ -30,7 +29,7 @@ function App() {
 
   return (
     <div
-      className={`main-container ${
+      className={`main-container relative block w-full overflow-x-hidden bg-bg font-sans text-text transition-colors duration-300 ${
         mode === "dark" ? "dark-mode" : "light-mode"
       }`}
     >

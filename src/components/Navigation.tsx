@@ -1,11 +1,7 @@
 import React, { useEffect, useState } from "react";
-import AppBar from "@mui/material/AppBar";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import Divider from "@mui/material/Divider";
 import Drawer from "@mui/material/Drawer";
-import IconButton from "@mui/material/IconButton";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import List from "@mui/material/List";
 import ListIcon from "@mui/icons-material/List";
@@ -13,7 +9,6 @@ import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemText from "@mui/material/ListItemText";
 import MenuIcon from "@mui/icons-material/Menu";
-import Toolbar from "@mui/material/Toolbar";
 
 const drawerWidth = 260;
 const navItems = [
@@ -61,12 +56,11 @@ function Navigation({ parentToChild, modeChange }: any) {
   };
 
   const drawer = (
-    <Box
-      className="navigation-bar-responsive"
+    <div
+      className="flex h-full flex-col text-text"
       onClick={handleDrawerToggle}
-      sx={{ textAlign: "center", height: "100%" }}
     >
-      <p className="mobile-menu-top">
+      <p className="m-0 flex items-center justify-center gap-1.5 pb-3 pt-4 font-bold text-text-strong">
         <ListIcon />
         Menu
       </p>
@@ -75,54 +69,69 @@ function Navigation({ parentToChild, modeChange }: any) {
         {navItems.map((item) => (
           <ListItem key={item[0]} disablePadding>
             <ListItemButton
-              sx={{ textAlign: "center", py: 1.5, px: 2 }}
+              sx={{
+                textAlign: "center",
+                py: 1.5,
+                px: 2,
+                "&:hover": { backgroundColor: "var(--accent-soft)" },
+              }}
               onClick={() => scrollToSection(item[1])}
             >
-              <ListItemText primary={item[0]} />
+              <ListItemText
+                primary={item[0]}
+                primaryTypographyProps={{
+                  sx: { color: "var(--text)", fontWeight: 600 },
+                }}
+              />
             </ListItemButton>
           </ListItem>
         ))}
       </List>
-    </Box>
+    </div>
   );
 
   return (
-    <Box sx={{ display: "flex" }}>
-      <AppBar
-        component="nav"
+    <>
+      <header
         id="navigation"
-        elevation={0}
-        className={`navbar-fixed-top${scrolled ? " scrolled" : ""}`}
+        className={`fixed left-0 right-0 top-0 z-50 border-b transition-colors duration-200 ${
+          scrolled
+            ? "border-border bg-nav-bg backdrop-blur-xl"
+            : "border-transparent bg-transparent"
+        }`}
       >
-        <Toolbar className="navigation-bar">
+        <div className="mx-auto flex min-h-[60px] w-full max-w-[1120px] items-center justify-between gap-4 px-4 md:min-h-[68px] md:px-5">
           <a
-            className="nav-brand"
+            className="inline-flex items-center gap-2.5 font-bold tracking-[-0.01em] text-text-strong"
             href="#top"
             onClick={scrollToTop}
             aria-label="Back to top"
           >
-            <span className="nav-brand-mark">SM</span>
-            <span className="nav-brand-name">Samuel Maina</span>
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-accent text-[0.85rem] font-extrabold tracking-[0.02em] text-on-accent">
+              SM
+            </span>
+            <span className="hidden text-[0.98rem] font-bold text-text-strong sm:inline">
+              Samuel Maina
+            </span>
           </a>
 
-          <Box className="nav-actions">
-            <Box
-              className="nav-links"
-              sx={{ display: { xs: "none", sm: "flex" } }}
-            >
+          <div className="flex items-center gap-1.5">
+            <div className="mr-2 hidden items-center gap-0.5 sm:flex">
               {navItems.map((item) => (
-                <Button
+                <button
                   key={item[0]}
-                  className="nav-link"
+                  type="button"
+                  className="rounded-full px-3.5 py-1.5 text-[0.95rem] font-medium text-text transition hover:bg-accent-soft hover:text-accent-text"
                   onClick={() => scrollToSection(item[1])}
                 >
                   {item[0]}
-                </Button>
+                </button>
               ))}
-            </Box>
+            </div>
 
-            <IconButton
-              className="theme-toggle"
+            <button
+              type="button"
+              className="flex h-[38px] w-[38px] items-center justify-center rounded-[10px] border border-border text-text transition hover:border-accent hover:bg-accent-soft hover:text-accent-text"
               aria-label={
                 isDark ? "Switch to light mode" : "Switch to dark mode"
               }
@@ -130,20 +139,19 @@ function Navigation({ parentToChild, modeChange }: any) {
               onClick={() => modeChange()}
             >
               {isDark ? <LightModeIcon /> : <DarkModeIcon />}
-            </IconButton>
+            </button>
 
-            <IconButton
-              color="inherit"
+            <button
+              type="button"
               aria-label="open drawer"
-              edge="end"
+              className="flex h-10 w-10 items-center justify-center rounded-lg text-text sm:hidden"
               onClick={handleDrawerToggle}
-              sx={{ display: { sm: "none" } }}
             >
               <MenuIcon />
-            </IconButton>
-          </Box>
-        </Toolbar>
-      </AppBar>
+            </button>
+          </div>
+        </div>
+      </header>
 
       <nav>
         <Drawer
@@ -161,13 +169,14 @@ function Navigation({ parentToChild, modeChange }: any) {
               width: drawerWidth,
               background: "var(--surface)",
               color: "var(--text)",
+              borderLeft: "1px solid var(--border)",
             },
           }}
         >
           {drawer}
         </Drawer>
       </nav>
-    </Box>
+    </>
   );
 }
 
