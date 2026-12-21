@@ -1,10 +1,10 @@
 # Interactive Portfolio Website
 
-A modern, responsive single-page portfolio built to present software engineering work clearly and convert visitors into conversations. It combines a Three.js animated hero, smooth section transitions, an image-rich project showcase, and a validated contact form in a fast React and TypeScript application.
+A modern, responsive single-page portfolio built to present software engineering work clearly. It combines a Three.js animated hero, smooth section transitions, an image-rich project showcase, and a validated contact form in a fast React and TypeScript application.
 
 This is not a static page. It is a small front-end product built with the same care as a production client app: typed components, reusable styles, accessible interactions, automated tests, and a repeatable build and deploy flow.
 
-## Why this project stands out
+## Features
 
 - **Interactive 3D hero.** A custom Three.js particle field with constellation lines and wireframe shapes runs behind the hero and adapts to the active light or dark theme.
 - **Responsive by design.** The layout, navigation, hero, project showcase, timeline, and contact form work across mobile, tablet, and desktop widths.
@@ -12,10 +12,6 @@ This is not a static page. It is a small front-end product built with the same c
 - **Real contact workflow.** The form validates name, email, optional international phone number, and message length before sending. It includes loading, success, failure, and reset states through EmailJS.
 - **Tested behavior.** 22 automated tests across 6 suites cover app rendering, navigation, responsive rules, the project slider, experience timeline, and contact form validation.
 - **Clean build pipeline.** TypeScript strict checks, ESLint, Jest, React Testing Library, and a production build script are included. The app also supports SPA rewrites for static hosting.
-
-## Core features
-
-- Full-width hero with animated Three.js background and theme support.
 - Sticky navigation with section links and light/dark mode toggle.
 - Professional summary with grouped technical skills.
 - Career timeline with structured roles, dates, and measurable achievements.

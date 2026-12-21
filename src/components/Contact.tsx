@@ -75,10 +75,10 @@ function Contact() {
 
       emailjs
         .send(
-          "service_f7t67ym",
-          "template_xn0dio4",
+          process.env.REACT_APP_EMAILJS_SERVICE_ID || "",
+          process.env.REACT_APP_EMAILJS_TEMPLATE_ID || "",
           templateParams,
-          "wA-K0xj4IObuJ2oZ4"
+          process.env.REACT_APP_EMAILJS_PUBLIC_KEY || ""
         )
         .then(
           () => {
@@ -91,7 +91,8 @@ function Contact() {
             setPhone("");
             setMessage("");
           },
-          () => {
+          (error: any) => {
+            console.error("EmailJS send failed:", error);
             setIsFeedbackPositive(false);
             setIsSubmitting(false);
             setButtonText("Send Message");
