@@ -119,7 +119,9 @@ export const timeline: TimeLine[] = [
     title: "Mid-Level Backend Software Engineer",
     subtitle: "Tanda · Nairobi, Kenya",
     description: [
-      "Tanda Africa is a fintech company providing mobile wallets and payment services for businesses across mobile money, banks, and outlet tills.",
+
+
+      "Tanda is a Kenyan omnichannel mobile wallet and payments platform from Tanda(licensed as a Central Bank of Kenya eMoney issuer), letting consumers pay via * 712# and giving businesses and developers multi - network collections, payouts, and APIs",
 
       "Worked on payout and withdrawal across <strong>8 Spring Boot and Kafka microservices</strong> (using <strong>Azure Database for MySQL</strong>) for supplier payments, merchant disbursements, and general payouts, supporting <strong>$20M (~KES 2.589B)</strong> in volume for the first year without double spends on timeouts; validated the architecture with <strong>Test-Driven Development (TDD)</strong>, <strong>Testcontainers</strong>, <strong>WireMock</strong>, and <strong>Gatling/k6</strong> load tests.",
 
